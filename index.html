@@ -2454,7 +2454,7 @@ async function storyDraw(g,stats,userImg,fx){
   const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#0E0D11';x.fillRect(0,0,W,H);const t=TINT[g]||'255,150,80';
   const cover=(im,blur)=>{const s=Math.max(W/im.width,H/im.height)*(blur?1.1:1);x.filter=blur?'blur(28px) brightness(.8)':'brightness(.92)';x.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);x.filter='none';};
-  if(userImg){cover(userImg,false);applyFx(x,W,H,fx,t);}
+  if(userImg){if(userImg._flip){x.save();x.translate(W,0);x.scale(-1,1);cover(userImg,false);x.restore();}else cover(userImg,false);applyFx(x,W,H,fx,t);}
   else{const L=PH[g];if(L&&L.length){try{const im=new Image();im.src=PHBASE+L[dayIdx()%L.length][0];await im.decode();cover(im,true);}catch(e){}}
     let gr=x.createRadialGradient(W*.6,H*.5,0,W*.6,H*.5,W);gr.addColorStop(0,'rgba('+t+',.5)');gr.addColorStop(1,'rgba('+t+',0)');x.globalCompositeOperation='screen';x.fillStyle=gr;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';}
   let gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(8,7,10,.55)');gr.addColorStop(.22,'rgba(8,7,10,0)');gr.addColorStop(.5,'rgba(8,7,10,.05)');gr.addColorStop(1,'rgba(8,7,10,.94)');x.fillStyle=gr;x.fillRect(0,0,W,H);
@@ -2478,12 +2478,16 @@ async function storyDraw(g,stats,userImg,fx){
   return await new Promise(r=>c.toBlob(r,'image/png'));
 }
 const SCACHE=new Map();
-async function storyBlob(g,stats,userImg,fx){const k=fx||'orig';if(userImg){const c=SCACHE.get(userImg)||{};SCACHE.set(userImg,c);if(!c[k])c[k]=storyDraw(g,stats,userImg,k);return c[k];}return storyDraw(g,stats,null);}
+async function storyBlob(g,stats,userImg,fx){const k=(fx||'orig')+(userImg&&userImg._flip?'-f':'');if(userImg){const c=SCACHE.get(userImg)||{};SCACHE.set(userImg,c);if(!c[k])c[k]=storyDraw(g,stats,userImg,k);return c[k];}return storyDraw(g,stats,null);}
 async function storyCard(g,stats,userImg,fx,dir){
   const old=$('storyov');
   const blob=await storyBlob(g,stats,userImg,fx);if(old)old.remove();const url=URL.createObjectURL(blob);
   const file=new File([blob],'pulse-treino-'+g+'.png',{type:'image/png'});
-  const mine=el('label',{class:'allbtn filebtn'},userImg?'Trocar minha foto':'Quero uma foto minha',el('input',{type:'file',accept:'image/*',capture:'user',onchange:async e=>{const f=e.target.files[0];if(!f)return;try{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();storyCard(g,stats,im,fx);}catch(err){toast('Não consegui abrir essa foto');}}}));
+  const pickImg=async(f,flip)=>{if(!f)return;try{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();im._flip=!!flip;storyCard(g,stats,im,fx);}catch(err){toast('Não consegui abrir essa foto');}};
+  const mine=el('div',{class:'row',style:'justify-content:center'},
+    el('label',{class:'allbtn filebtn'},userImg?'Tirar outra foto':'Tirar uma foto',el('input',{type:'file',accept:'image/*',capture:'user',onchange:e=>pickImg(e.target.files[0],true)})),
+    el('label',{class:'allbtn filebtn'},'Escolher da galeria',el('input',{type:'file',accept:'image/*',onchange:e=>pickImg(e.target.files[0],false)})),
+    userImg?el('button',{class:'allbtn',text:'Espelhar foto',onclick:()=>{userImg._flip=!userImg._flip;storyCard(g,stats,userImg,fx);}}):null);
   const ov=el('div',{id:'storyov',role:'dialog','aria-modal':'true','aria-label':'Cartão do treino'},
     (()=>{const im=el('img',{src:url,alt:'Cartão do treino '+g+' concluído',class:dir?'sw'+dir:'',draggable:'false'});
       if(userImg){const i0=SFX.findIndex(f=>f[0]===(fx||'orig'));let x0=null;
@@ -2496,8 +2500,8 @@ async function storyCard(g,stats,userImg,fx,dir){
     userImg?el('div',{class:'fxname'},el('b',{text:(SFX.find(f=>f[0]===(fx||'orig'))||SFX[0])[1]}),el('div',{class:'fxdots'},...SFX.map(f=>el('button',{class:(fx||'orig')===f[0]?'on':'','aria-label':'Filtro '+f[1],'aria-pressed':String((fx||'orig')===f[0]),onclick:()=>storyCard(g,stats,userImg,f[0])}))),el('span',{class:'note',text:'Deslize a imagem para os lados para trocar o filtro'})):null,
     el('p',{class:'note',text:'Toque e segure na imagem para salvar, ou use o botão.'}),
     el('div',{class:'row',style:'justify-content:center'},navigator.canShare&&navigator.canShare({files:[file]})?el('button',{class:'btn',text:'Compartilhar',onclick:async()=>{try{await navigator.share({files:[file]});}catch(e){}}}):el('a',{class:'btn',href:url,download:'pulse-treino-'+g+'.png',text:'Baixar imagem'}),
-      mine,userImg?el('button',{class:'allbtn',text:'Versão comum',onclick:()=>storyCard(g,stats)}):null,
-      el('button',{class:'allbtn',text:'Fechar',onclick:()=>{ov.remove();URL.revokeObjectURL(url);}})));
+      userImg?el('button',{class:'allbtn',text:'Versão comum',onclick:()=>storyCard(g,stats)}):null,
+      el('button',{class:'allbtn',text:'Fechar',onclick:()=>{ov.remove();URL.revokeObjectURL(url);}})),mine);
   document.body.append(ov);
 }
 
