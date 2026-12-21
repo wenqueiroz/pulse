@@ -670,6 +670,57 @@ label.allbtn{display:inline-flex;align-items:center;justify-content:center;borde
 .cback{padding:8px 14px 8px 10px;min-height:40px}.cback svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .cttl{font-size:.9rem;opacity:.75;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:52px}
 .mplan{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--glass)}
+
+/* ---- chat do treinador ---- */
+#coachsheet .cpanel{height:min(92dvh,860px);max-height:none;overflow:hidden;display:flex;flex-direction:column;padding:0;border-radius:28px 28px 0 0}
+.cgrab{display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:8px auto 4px;flex:none}
+.chatui{display:flex;flex-direction:column;flex:1;min-height:0}
+.chead{display:flex;align-items:center;gap:10px;padding:6px 14px 12px;border-bottom:1px solid var(--line);flex:none}
+.cavatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;background:radial-gradient(80% 80% at 50% 40%,#3a1d10,#0E0D11);color:#F2ECE4;border:1px solid rgba(255,255,255,.14)}
+.cavatar svg{width:25px;height:25px}.cavatar::after{content:'';position:absolute;right:0;bottom:1px;width:10px;height:10px;border-radius:50%;background:#5FD3A5;border:2px solid var(--bg0,#121116)}
+.cht{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.cht b{font-size:1rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cst{font-size:.76rem;color:var(--muted)}.cst.busy{color:#FF8A5C}
+.cicon{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--glass);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;box-shadow:none;flex:none}
+.cicon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cbody{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 10px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.chero{padding:6px 2px 0}.chero .chi{font-size:2.1rem;font-weight:250;letter-spacing:-.03em;margin:0 0 6px}.chero .note{margin:0;line-height:1.5}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.cpick{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;text-align:left;padding:14px;min-height:108px;border-radius:22px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.93rem;line-height:1.3;box-shadow:none;transition:transform .15s,border-color .2s}
+.cpick:hover{border-color:rgba(255,90,44,.45)}.cpick:active{transform:scale(.97)}
+.cic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,90,44,.14);color:#FF7A4D}
+.cic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.csec{font-size:.8rem;color:var(--muted);margin:24px 2px 8px}
+.crecent{display:flex;flex-direction:column;gap:2px}
+.crecent .cthr{display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:16px;background:transparent;text-align:left;min-height:56px;color:var(--ink);box-shadow:none}
+.crecent .cthr:hover{background:var(--glass)}
+.cthm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cthm b{font-size:.93rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cthm span{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#coachsheet .chatlog{max-height:none;overflow:visible;gap:4px;padding:0}
+.cmrow{display:flex;gap:8px;align-items:flex-end}.cmrow.first{margin-top:10px}.cmrow.u{justify-content:flex-end}
+.cmav{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--ink);align-self:flex-start}
+.cmrow.first .cmav{background:var(--glass);border:1px solid var(--line)}.cmav svg{width:17px;height:17px}
+.mcol{max-width:82%;display:flex;flex-direction:column;gap:5px;min-width:0}.cmrow.u .mcol{align-items:flex-end}
+.bub{padding:10px 14px;border-radius:20px;font-size:.95rem;line-height:1.5;overflow-wrap:anywhere;animation:bin .25s cubic-bezier(.22,1,.36,1)}
+.cmrow.a .bub{background:var(--glass);border:1px solid var(--line)}.cmrow.a.first .bub{border-top-left-radius:6px}
+.cmrow.u .bub{background:linear-gradient(135deg,#FF6E3E,#FF4A1C);color:#fff;white-space:pre-wrap}.cmrow.u.first .bub{border-top-right-radius:6px}
+.bub p{margin:0 0 8px}.bub p:last-child{margin-bottom:0}.bub ul,.bub ol{margin:4px 0 8px;padding-left:20px}.bub li{margin:4px 0}.bub b{font-weight:650}.bub .mh{font-weight:650}
+.bub.typing{display:flex;gap:5px;align-items:center;padding:15px 16px}.bub.typing i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3;animation:cdot 1.1s ease-in-out infinite}
+.bub.typing i:nth-child(2){animation-delay:.15s}.bub.typing i:nth-child(3){animation-delay:.3s}
+@keyframes cdot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:.9;transform:translateY(-3px)}}
+@keyframes bin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.macts{display:flex;gap:6px}.mact{font-size:.74rem;padding:3px 10px;min-height:28px;border-radius:99px;background:transparent;border:1px solid var(--line);color:var(--muted);box-shadow:none;font-weight:500}
+.cday{align-self:center;font-size:.72rem;color:var(--muted);margin:12px 0 2px}
+.chatlog>.copts,.chatlog>.mplan,.chatlog>.aichg,.chatlog>.filebtn{margin-left:36px;max-width:calc(100% - 36px)}
+.ccomp{flex:none;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.cchips::-webkit-scrollbar{display:none}
+.cchip{flex:none;font-size:.83rem;padding:8px 14px;min-height:36px;border-radius:99px;background:var(--glass);border:1px solid var(--line);color:var(--ink);box-shadow:none;font-weight:500;white-space:nowrap}
+.cbar{display:flex;align-items:flex-end;gap:8px;padding:5px 5px 5px 16px;border-radius:26px;background:var(--glass);border:1px solid var(--line);transition:border-color .2s}
+.cbar:focus-within{border-color:rgba(255,90,44,.6)}
+.ccin{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:none;padding:9px 0;max-height:132px;min-height:24px;outline:none;box-shadow:none}
+.csend{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:#FF5A2C;color:#0E0D11;border:0;display:grid;place-items:center;flex:none;box-shadow:none;transition:opacity .2s,transform .15s}
+.csend:active{transform:scale(.92)}.csend:disabled{opacity:.28}
+.csend svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.bub,.bub.typing i{animation:none}}
 </style>
 </head>
 <body>
@@ -2623,10 +2674,11 @@ function lightCard(){
 function thr(){const T=S.settings.threads||(S.settings.threads=[]);return T;}
 function curThread(){return thr().find(x=>x.id===UI.thread)||null;}
 function newThread(title){const t={id:'t'+Date.now(),title:String(title).slice(0,60),msgs:[],upd:todayStr()};thr().unshift(t);while(thr().length>15)thr().pop();UI.thread=t.id;return t;}
-function say(t,r,txt,kind){t.msgs.push({r,t:String(txt).slice(0,3000),kind:kind||''});while(t.msgs.length>40)t.msgs.shift();t.upd=todayStr();}
+function say(t,r,txt,kind){t.msgs.push({r,t:String(txt).slice(0,3000),kind:kind||'',at:Date.now()});while(t.msgs.length>40)t.msgs.shift();t.upd=todayStr();}
 function saveThreads(){S.settings.chat=[];persistSettings(true);}
 const COACHCTX=()=>'Você é o treinador do app Pulse, em português do Brasil, direto e humano, em prosa curta (até 6 frases), sem travessões. Siga a base de evidências e diga o grau de certeza quando fizer sentido. Não prescreva remédios nem doses de suplementos. Diante de dor forte, lesão ou sintoma, recomende avaliação profissional.\n\n'+AIEVID+'\n\nDados: '+JSON.stringify(S.settings.ai||{})+'\nProtocolo em uso: '+JSON.stringify(GYM.map(g=>({letra:g,nome:GYMNAME[g],ex:GYMPLAN[g].map(e=>e[0]+' '+e[1])})))+'\nCiclo: semana '+mesoInfo().week+' de '+MESO_W+(lightToday()?'\nHoje: treino leve ativado':'')+'\nRegistros recentes:\n'+weekReport();
 async function coachAsk(t,q,repaint){
+  UI.coachBusy=true;try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}
   say(t,'u',q);say(t,'a','Pensando...');repaint();
   try{const sample=await withTimeout(window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null),10000);if(!sample)throw new Error('O treinador roda no Pulse dentro do Claude. Toque em Início e depois em Levar meus dados para o Claude.');
     const hist=t.msgs.slice(0,-1).filter(m=>!m.kind).slice(-16).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));
@@ -2636,7 +2688,7 @@ async function coachAsk(t,q,repaint){
     const last=t.msgs[t.msgs.length-1];
     const r=await sample(fixed,{modelTier:'default',cache:false,onText:({text})=>{last.t=text;repaint();}});last.t=String(r.text||'').slice(0,3000);
   }catch(e){t.msgs[t.msgs.length-1].t=(e&&e.message)||'Não consegui responder agora.';}
-  repaint();saveThreads();
+  UI.coachBusy=false;repaint(true);saveThreads();
 }
 function planMsg(days,extra){return el('div',{class:'mplan'},...days.map((d,i)=>el('div',{class:'pvday'},el('b',{text:'Treino '+LETTERS[i]+' · '+d.name}),el('ol',{},...d.exercises.map(x=>el('li',{text:x.name+(x.prescription?' · '+x.prescription:'')}))))),extra||null);}
 function syncCode(){return 'PULSE-SYNC.'+btoa(unescape(encodeURIComponent(JSON.stringify({v:1,at:Date.now(),settings:S.settings,days:S.days}))));}
@@ -2768,8 +2820,20 @@ function tipCtx(txt){const n=nrm(txt);const L=TIPS.filter(t=>t[0].split('|').som
   return L.length?'\nFichas técnicas do app sobre os exercícios citados (use como base e complemente):\n'+L.map(t=>'- '+t[0].split('|')[0]+': execução: '+t[2]+' Erros: '+t[3]+' Respiração: '+t[4]+' Ajuste: '+t[5]+' Cuidado: '+t[6]).join('\n'):'';}
 function loadHist(){const out=[];GYM.forEach(g=>(GYMPLAN[g]||[]).forEach((x,i)=>{const k=g+i,h=[];for(const d of sortedDays()){if(d.loads&&d.loads[k]!=null&&d.gym===g)h.push(d.date.slice(5)+': '+d.loads[k]+' kg'+(d.reps&&d.reps[k]?' ('+d.reps[k].join('/')+' reps)':''));if(h.length>=3)break;}if(h.length)out.push(g+' '+x[0].slice(0,50)+': '+h.join(', '));}));
   return out.length?'\nÚltimas cargas registradas (mais recente primeiro):\n'+out.join('\n'):'';}
+const PMARK='<svg viewBox="0 0 120 120" fill="none"><path d="M38 96 V60 A26 26 0 1 1 64 86" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="64" cy="60" r="9" fill="#FF5A2C"/></svg>';
+function mdLite(t){
+  const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\W)\*(?!\s)(.+?)\*(?=\W|$)/g,'$1<em>$2</em>');
+  const out=[];let list=null;
+  String(t||'').split('\n').forEach(line=>{const l=line.trim();
+    const ul=l.match(/^[-•*]\s+(.*)/),ol=l.match(/^(\d+)[.)]\s+(.*)/);
+    if(ul||ol){const tag=ul?'ul':'ol';if(!list||list.tag!==tag){list={tag,items:[]};out.push(list);}list.items.push(inl(ul?ul[1]:ol[2]));return;}
+    list=null;if(!l){out.push(null);return;}
+    const h=l.match(/^#{1,4}\s+(.*)/);out.push(h?'<p class="mh">'+inl(h[1])+'</p>':'<p>'+inl(l)+'</p>');});
+  return out.filter(Boolean).map(x=>typeof x==='string'?x:'<'+x.tag+'>'+x.items.map(i=>'<li>'+i+'</li>').join('')+'</'+x.tag+'>').join('');
+}
 function coachCard(){
-  const wrap=el('div',{class:'card coach'});
+  const wrap=el('div',{class:'coach chatui'});
   const p0=()=>{
     const t=curThread();wrap.replaceChildren();
     if(!t){
@@ -2787,15 +2851,33 @@ function coachCard(){
       ];
       if(window.PULSE_CLOUD&&!window.PULSE_AI){opts.splice(0,opts.length,opts[3],['Levar meus dados para o Claude',()=>{UI.thread='sync-out';paint();}],['Trazer o que fiz no Claude',()=>{UI.thread='sync-in';paint();}]);}
       else if(!window.PULSE_CLOUD)opts.push(['Trazer dados do app',()=>{UI.thread='sync-in';paint();}],['Levar de volta para o app',()=>{UI.thread='sync-out';paint();}]);
-      wrap.append(el('h2',{class:'chi',text:'Olá, Wender'}),el('p',{class:'note',text:window.PULSE_CLOUD&&!window.PULSE_AI?'A inteligência do Pulse roda dentro do Claude, pela sua assinatura. Leve seus dados, converse ou gere o treino por lá e depois traga o resultado de volta.':'O que vamos fazer agora?'}),
-        el('div',{class:'copts'},...opts.map(o=>el('button',{class:'copt',text:o[0],onclick:o[1]}))));
-      if(thr().length)wrap.append(el('p',{class:'note',style:'margin-top:6px',text:'Quero voltar a falar sobre'}),
-        el('div',{class:'cthreads'},...thr().slice(0,8).map(x=>el('button',{class:'cthr',onclick:()=>{UI.thread=x.id;paint();}},el('span',{text:x.title}),el('em',{text:x.upd.split('-').reverse().slice(0,2).join('/')})))));
+      const hr=new Date().getHours(),hi=hr<5?'Boa noite':hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
+      const dd=S.days[todayStr()]||{},lt=GYM.includes(dd.gym)?dd.gym:nextGym();
+      const ctxl=window.PULSE_CLOUD&&!window.PULSE_AI?'A inteligência do Pulse roda dentro do Claude, pela sua assinatura. Leve seus dados, converse ou gere o treino por lá e depois traga o resultado de volta.':(lt?'Hoje é dia do treino '+lt+', '+GYMNAME[lt].toLowerCase()+'. Pergunte sobre técnica, carga, dor, dieta ou recuperação.':'Pergunte sobre técnica, carga, dor, dieta ou recuperação.');
+      const ICO={rev:'<path d="M4 19V9m6 10V5m6 14v-7m4 7H3"/>',gen:'<path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/>',pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>',leve:'<path d="M12 21c-4.5-2.5-7-6-7-10a7 7 0 0 1 14 0c0 4-2.5 7.5-7 10z"/><path d="M12 8v6"/>',sync:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/>',chat:'<path d="M5 18l-1 3 4-2h9a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v8"/>'};
+      const icOf=l=>/revis/i.test(l)?'rev':/novo/i.test(l)?'gen':/pdf/i.test(l)?'pdf':/leve|normal/i.test(l)?'leve':/claude|app/i.test(l)?'sync':'chat';
+      const lab=l=>l.replace(/^Quero /,'').replace(/^./,c=>c.toUpperCase());
+      const body=el('div',{class:'cbody'});
+      body.append(el('div',{class:'chero'},el('h2',{class:'chi',text:hi+', Wender'}),el('p',{class:'note',text:ctxl})),
+        el('div',{class:'cgrid'},...opts.filter(o=>!/outra coisa/i.test(o[0])).map(o=>el('button',{class:'cpick',onclick:o[1]},el('span',{class:'cic',html:'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[icOf(o[0])]+'</svg>'}),el('span',{text:lab(o[0])})))));
+      if(thr().length)body.append(el('p',{class:'csec',text:'Conversas recentes'}),
+        el('div',{class:'crecent'},...thr().slice(0,10).map(x=>{const lm=[...x.msgs].reverse().find(m=>m.t&&!/\.\.\.$/.test(m.t));return el('button',{class:'cthr',onclick:()=>{UI.thread=x.id;paint();}},
+          el('span',{class:'cthm'},el('b',{text:x.title}),el('span',{text:lm?(lm.r==='u'?'Você: ':'')+lm.t.replace(/\*\*/g,'').replace(/\s+/g,' ').slice(0,70):''})),el('em',{text:x.upd.split('-').reverse().slice(0,2).join('/')}));})));
+      wrap.append(chead(null),body,composer(q=>{const t=newThread(q);coachAsk(t,q.slice(0,800),streamPaint);},['Como evitar dor no ombro no supino?','Quanto de proteína eu preciso?','O que comer antes do treino?']));
+      if(UI.thread==='new'){UI.thread=null;setTimeout(()=>{const ta=wrap.querySelector('.ccin');if(ta)ta.focus();},80);}
       return;
     }
-    wrap.append(el('div',{class:'row between',style:'flex-wrap:nowrap'},el('button',{class:'allbtn small cback',html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Início</span>',onclick:()=>{UI.thread=null;paint();}}),el('b',{class:'cttl',text:t.title})));
     const log=el('div',{class:'chatlog','aria-live':'polite'});
-    t.msgs.forEach(m=>{const b=el('div',{class:'msg '+m.r,text:m.t});log.append(b);
+    let prev=null;
+    t.msgs.forEach((m,mi)=>{
+      const last=mi===t.msgs.length-1,typing=m.r==='a'&&last&&UI.coachBusy;
+      const first=!prev||prev.r!==m.r;prev=m;
+      if(m.at&&(mi===0||(t.msgs[mi-1].at&&m.at-t.msgs[mi-1].at>30*60000)))log.append(el('div',{class:'cday',text:new Date(m.at).toLocaleString('pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}));
+      const bub=el('div',{class:'bub'+(typing&&/^Pensando/.test(m.t)?' typing':'')});
+      if(m.r==='a'){if(typing&&/^Pensando/.test(m.t))bub.innerHTML='<i></i><i></i><i></i>';else bub.innerHTML=mdLite(m.t);}else bub.textContent=m.t;
+      const row=el('div',{class:'cmrow '+m.r+(first?' first':'')},m.r==='a'?el('span',{class:'cmav','aria-hidden':'true',html:first?PMARK:''}):null,el('div',{class:'mcol'},bub,
+        m.r==='a'&&!typing&&!/\.\.\.$/.test(m.t)&&m.t.length>40?el('div',{class:'macts'},el('button',{class:'mact',text:'Copiar',onclick:async e=>{try{await navigator.clipboard.writeText(m.t.replace(/\*\*/g,''));e.target.textContent='Copiado';setTimeout(()=>{e.target.textContent='Copiar';},1500);}catch(x){}}})):null));
+      log.append(row);
       if(m.kind==='askgen')log.append(el('div',{class:'copts'},el('button',{class:'copt',text:'Gerar agora',onclick:()=>{say(t,'u','Gerar agora');run(t,'gen');}}),el('button',{class:'copt',text:'Atualizar meus dados',onclick:()=>{coachClose();UI.more='intel';location.hash='#mais';render();}})));
       if(m.kind==='needdata')log.append(el('div',{class:'copts'},el('button',{class:'copt',text:'Abrir meus dados',onclick:()=>{coachClose();UI.more='intel';location.hash='#mais';render();}})));
       if(m.kind==='askpdf')log.append(el('label',{class:'copt filebtn'},'Escolher PDF',el('input',{type:'file',accept:'application/pdf',onchange:async e=>{const f=e.target.files[0];if(!f)return;say(t,'u','Enviei '+f.name);say(t,'a','Lendo o PDF...');paint();
@@ -2805,25 +2887,43 @@ function coachCard(){
       if(m.kind==='gen'&&S.settings.aiPlan){const g=S.settings.aiPlan;log.append(planMsg(g.days,el('button',{class:'btn small',text:'Usar este treino na aba Treino',onclick:async()=>{const n=(S.settings.protocols||[]).filter(q=>q.source==='pulse').length+1;const id='pulse-'+Date.now();await addProtocol({id,name:'Treino gerado pelo Pulse '+n,source:'pulse',days:g.days,cardio:g.cardio,date:g.date},true);UI.proto=id;say(t,'a','Pronto, ele está em uso na aba Treino.');saveThreads();paint();render();}})));}
       if(m.kind==='review'&&S.settings.review){const r=S.settings.review;log.append(el('ul',{class:'aichg'},...r.changes.map(c=>el('li',{text:c}))),planMsg(r.days,el('button',{class:'btn small',text:'Usar plano ajustado',onclick:async()=>{const cur=protoList().find(q=>q.id===(S.settings.active||'personal'));const id='pulse-'+Date.now();await addProtocol({id,name:(cur?cur.name:'Protocolo')+' ajustado',source:'pulse',days:r.days,cardio:r.cardio||'',date:todayStr()},true);UI.proto=id;say(t,'a','Pronto, o plano ajustado está em uso na aba Treino.');saveThreads();paint();render();}})));}
     });
-    const inp=el('textarea',{class:'codebox chatin',rows:'2',placeholder:'Escreva aqui','aria-label':'Mensagem para o treinador'});
-    const send=()=>{const q=inp.value.trim();if(!q)return;inp.value='';let tt=curThread();if(!tt)tt=newThread(q);coachAsk(tt,q.slice(0,800),paint);};
-    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
-    wrap.append(log,el('div',{class:'row',style:'flex-wrap:nowrap;align-items:flex-end'},inp,el('button',{class:'btn small',text:'Enviar',onclick:send})));
-    setTimeout(()=>{log.scrollTop=log.scrollHeight;},0);
+    const lm=t.msgs[t.msgs.length-1];
+    const quick=!UI.coachBusy&&lm&&lm.r==='a'&&!lm.kind&&!/\.\.\.$/.test(lm.t)?['Explica melhor','Me dá um exemplo prático','Como aplico isso hoje?']:[];
+    const body=el('div',{class:'cbody'},log);
+    wrap.append(chead(t),body,composer(q=>{let tt=curThread();if(!tt)tt=newThread(q);coachAsk(tt,q.slice(0,800),streamPaint);},quick));
+    wrap.dataset.n=String(t.msgs.length);
+    requestAnimationFrame(()=>{body.scrollTop=body.scrollHeight;});
   };
-  const run=async(t,kind)=>{say(t,'a',kind==='gen'?'Montando o seu treino com base nas evidências...':'Lendo as suas duas últimas semanas...');paint();
+  const chead=t=>el('div',{class:'chead'},
+    t?el('button',{class:'cicon','aria-label':'Voltar para o início do treinador',html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',onclick:()=>{UI.thread=null;paint();}}):null,
+    el('span',{class:'cavatar','aria-hidden':'true',html:PMARK}),
+    el('div',{class:'cht'},el('b',{text:t?t.title:'Treinador Pulse'}),el('span',{class:'cst'+(UI.coachBusy?' busy':''),text:UI.coachBusy?'digitando...':(window.PULSE_CLOUD&&!window.PULSE_AI?'roda no Claude':'online')})),
+    el('button',{class:'cicon','aria-label':'Fechar treinador',html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',onclick:()=>coachClose()}));
+  const composer=(onSend,chips)=>{
+    const ta=el('textarea',{class:'ccin',rows:'1',placeholder:'Pergunte ao treinador','aria-label':'Mensagem para o treinador',enterkeyhint:'send'});ta.value=UI.draft||'';
+    const btn=el('button',{class:'csend','aria-label':'Enviar mensagem',html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'});
+    const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,132)+'px';btn.disabled=!ta.value.trim()||!!UI.coachBusy;};
+    const go=q=>{q=String(q||'').trim();if(!q||UI.coachBusy)return;UI.draft='';ta.value='';fit();onSend(q);};
+    ta.addEventListener('input',()=>{UI.draft=ta.value;fit();});
+    ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();go(ta.value);}});
+    btn.addEventListener('click',()=>go(ta.value));
+    requestAnimationFrame(fit);
+    return el('div',{class:'ccomp'},chips&&chips.length?el('div',{class:'cchips'},...chips.map(c=>el('button',{class:'cchip',text:c,onclick:()=>go(c)}))):null,el('div',{class:'cbar'},ta,btn));
+  };
+  const streamPaint=full=>{
+    const t=curThread();const rows=wrap.querySelectorAll('.cmrow');const lr=rows[rows.length-1];const lb=lr&&lr.classList.contains('a')?lr.querySelector('.bub'):null;
+    if(full!==true&&t&&lb&&wrap.dataset.n===String(t.msgs.length)){const m=t.msgs[t.msgs.length-1];if(m&&m.r==='a'&&!/^Pensando/.test(m.t)){lb.classList.remove('typing');lb.innerHTML=mdLite(m.t);const b=wrap.querySelector('.cbody');if(b&&b.scrollHeight-b.scrollTop-b.clientHeight<160)b.scrollTop=b.scrollHeight;return;}}
+    paint();
+  };
+  const run=async(t,kind)=>{UI.coachBusy=true;say(t,'a',kind==='gen'?'Montando o seu treino com base nas evidências...':'Lendo as suas duas últimas semanas...');paint();
     try{if(kind==='gen'){const g=await aiGenerate(S.settings.ai);t.msgs[t.msgs.length-1]={r:'a',t:g.summary||'Treino pronto.',kind:'gen'};}
       else{const r=await aiReview();t.msgs[t.msgs.length-1]={r:'a',t:r.summary||'Revisão pronta.',kind:'review'};}
     }catch(e){t.msgs[t.msgs.length-1].t=(e&&e.message)||'Não consegui agora. Tente de novo.';}
-    saveThreads();paint();};
+    UI.coachBusy=false;saveThreads();paint();};
   function paint(){if(!paintSync()&&!paintNew())p0();}
   const paintSync=()=>{if(UI.thread!=='sync-out'&&UI.thread!=='sync-in')return false;
-    wrap.replaceChildren(el('div',{class:'row between',style:'flex-wrap:nowrap'},el('button',{class:'allbtn small cback',html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Início</span>',onclick:()=>{UI.thread=null;paint();}}),el('b',{class:'cttl',text:UI.thread==='sync-out'?(window.PULSE_CLOUD?'Levar para o Claude':'Levar de volta para o app'):(window.PULSE_CLOUD?'Trazer do Claude':'Trazer dados do app')})),syncPanel(UI.thread==='sync-out'?'out':'in',()=>{UI.thread=null;paint();}));return true;};
-  const paintNew=()=>{if(UI.thread==='new'){wrap.replaceChildren(el('div',{class:'row between',style:'flex-wrap:nowrap'},el('button',{class:'allbtn small cback',html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Início</span>',onclick:()=>{UI.thread=null;paint();}}),el('b',{class:'cttl',text:'Nova conversa'})),el('p',{class:'note',text:'Sobre o que você quer falar?'}));
-      const inp=el('textarea',{class:'codebox chatin',rows:'2',placeholder:'Escreva aqui','aria-label':'Mensagem para o treinador'});
-      const send=()=>{const q=inp.value.trim();if(!q)return;const t=newThread(q);coachAsk(t,q.slice(0,800),paint);};
-      inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
-      wrap.append(el('div',{class:'row',style:'flex-wrap:nowrap;align-items:flex-end'},inp,el('button',{class:'btn small',text:'Enviar',onclick:send})));setTimeout(()=>inp.focus(),50);return true;}return false;};
+    wrap.replaceChildren(chead({title:UI.thread==='sync-out'?(window.PULSE_CLOUD?'Levar para o Claude':'Levar de volta para o app'):(window.PULSE_CLOUD?'Trazer do Claude':'Trazer dados do app')}),el('div',{class:'cbody'},syncPanel(UI.thread==='sync-out'?'out':'in',()=>{UI.thread=null;paint();})));return true;};
+  const paintNew=()=>false;
   paint();
   return wrap;
 }
@@ -2865,7 +2965,7 @@ function coachOpen(){
   let sh=$('coachsheet');if(sh)sh.remove();
   sh=el('div',{id:'coachsheet',role:'dialog','aria-modal':'true','aria-label':'Treinador'},
     el('div',{class:'cshade',onclick:()=>coachClose()}),
-    el('div',{class:'cpanel'},el('button',{class:'allbtn cclose','aria-label':'Fechar treinador',html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',onclick:()=>coachClose()}),coachCard()));
+    el('div',{class:'cpanel'},el('span',{class:'cgrab','aria-hidden':'true'}),coachCard()));
   document.body.append(sh);$('coachfab').setAttribute('aria-expanded','true');
   const ta=sh.querySelector('textarea');if(ta)setTimeout(()=>ta.focus(),250);
 }
