@@ -205,6 +205,15 @@ svg.dots .dn{fill:var(--ink)} svg.dots .df{fill:var(--ink);opacity:.07}
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:0 12px max(12px,env(safe-area-inset-bottom))}
 .sheet{width:100%;max-width:560px;max-height:86vh;overflow:auto;border-radius:28px;background:var(--glass2);border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 var(--hi);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);padding:18px;display:flex;flex-direction:column;gap:14px}
+.tipbtn.cx{position:relative}.tipbtn.cx::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#FF5A2C;box-shadow:0 0 0 3px rgba(255,90,44,.2)}
+.tipbox{margin-top:10px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--glass);display:flex;flex-direction:column;gap:10px}
+.tipsec{display:flex;flex-direction:column;gap:6px}.tipnm{font-size:.95rem}
+.tiprow{margin:0;display:flex;flex-direction:column;gap:2px;font-size:.92rem;line-height:1.45}.tiprow em{font-style:normal;font-size:.74rem;opacity:.65}
+.tiptech{margin:0;font-size:.9rem;line-height:1.45;padding:8px 12px;border-radius:12px;background:rgba(255,90,44,.12);border:1px solid rgba(255,90,44,.35)}
+.coachpop{position:fixed;right:16px;bottom:170px;z-index:65;max-width:min(320px,calc(100vw - 32px));text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:20px 20px 6px 20px;border:1px solid rgba(255,90,44,.45);background:rgba(20,18,24,.94);color:#F2ECE4;box-shadow:0 14px 40px rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(10px) scale(.97);transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1);cursor:pointer;font:inherit}
+.coachpop.in{opacity:1;transform:none}.coachpop b{font-size:.8rem;color:#FF8A5C;font-weight:600}.coachpop span{font-size:.92rem;line-height:1.45}.coachpop i{font-style:normal;font-size:.72rem;opacity:.5}
+#liveov .lvtip{margin:4px 0 8px;text-align:left}#liveov .lvtip summary{cursor:pointer;font-size:.85rem;opacity:.8}#liveov .lvtip p{margin:6px 0 0;font-size:.92rem;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.coachpop{transition:none}}
 #updbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;background:#FF5A2C;color:#0E0D11;border:0;border-radius:99px;padding:10px 18px;font-weight:600;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;background:var(--ink);color:var(--bg0);padding:9px 16px;border-radius:99px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 #toast.show{opacity:1}
@@ -879,7 +888,7 @@ function mergeSettings(x){
     deloadUntil:typeof x.deloadUntil==='string'?x.deloadUntil:'',lastDeload:typeof x.lastDeload==='string'?x.lastDeload:'',deloadSnooze:typeof x.deloadSnooze==='string'?x.deloadSnooze:'',
     review:(x.review&&x.review.days)?x.review:null,
     gyms:Array.isArray(x.gyms)?x.gyms:[],activeGym:typeof x.activeGym==='string'?x.activeGym:'',chat:[],threads:Array.isArray(x.threads)?x.threads.slice(0,15):[],mesoStart:typeof x.mesoStart==='string'?x.mesoStart:'',
-    personalName:typeof x.personalName==='string'?x.personalName.slice(0,60):'',
+    personalName:typeof x.personalName==='string'?x.personalName.slice(0,60):'',tipsPop:x.tipsPop!==false,
     active:typeof x.active==='string'?x.active:(x.plan&&x.plan.days?'pdf-1':'personal')
   };
 }
@@ -1671,7 +1680,7 @@ function restBtn(key,secs){
   b.addEventListener('click',()=>{
     const r=RT[key]||(RT[key]={left:secs,run:false});
     if(r.run){r.left=Math.max(0,(r.end-Date.now())/1000);r.run=false;}
-    else{const fresh=r.left<=0||r.left>=secs-0.01;if(r.left<=0)r.left=secs;r.end=Date.now()+r.left*1000;r.run=true;if(fresh&&/^[A-Z]\d+$/.test(key))setSets(key,setsDoneOf(key)+1);}
+    else{const fresh=r.left<=0||r.left>=secs-0.01;if(r.left<=0)r.left=secs;r.end=Date.now()+r.left*1000;r.run=true;if(fresh&&/^[A-Z]\d+$/.test(key)){const nn=setsDoneOf(key)+1;setSets(key,nn);try{tipOnSet(key,nn);}catch(e){}}}
     paintRest(b);
   });
   const rs=el('button',{class:'ghost small rrs',text:'Zerar','aria-label':'Zerar o descanso',hidden:'',onclick:()=>{RT[key]={left:secs,run:false};paintRest(b);}});
@@ -1770,7 +1779,7 @@ function viewTreino(){
       {const m=mesoInfo();card.append(el('p',{class:'note',text:'Ciclo: semana '+m.week+' de '+m.of+(m.deload?', semana leve com metade das séries.':', pare cada série com cerca de '+m.rir+' repetições sobrando (RIR '+m.rir+').')}));}
       if(deloadOn()||lightToday())card.append(el('p',{class:'aiwarn',text:(lightToday()?'Treino leve hoje':'Semana leve')+': as séries já aparecem pela metade. Os isoladores do fim são opcionais.'}));
       card.append(el('p',{class:'note',text:'Descanso de 50 segundos. Toque no relógio ao lado da carga para iniciar a contagem. Anote a carga usada para ver a evolução.'}));
-      const exl=el('div',{class:'exlist'}),inner=el('div');exl.append(inner);
+      const exl=el('div',{class:'exlist'}),inner=el('div');exl.append(inner);try{tipOnOpen(gsel);}catch(e){}
       plan.forEach((x,i)=>{
         const key=gsel+i,on=done.includes(i),ll=lastLoad(key),cur=day.gym===gsel&&day.loads&&day.loads[key]!=null?day.loads[key]:'';
         inner.append(el('div',{class:'exrow'+(on?' done':'')},
@@ -1793,8 +1802,9 @@ function viewTreino(){
               (()=>{const sb=subFor(x[0]);return sb?el('span',{class:'subchip',text:'sem '+sb.miss.join(', ').toLowerCase()+' aqui'+(sb.alt?': troque por '+sb.alt:'')}):null;})(),
               sugChip(key,gsel,i,async v=>{const loads=Object.assign({},day.gym===gsel?(day.loads||{}):{});loads[key]=v;await saveDay(t,{gym:gsel,loads},true);UI.sel=gsel;render();}),
               restBtn(key,50),
-              el('button',{class:'ghost small',text:'Vídeo','aria-expanded':String(UI.vid===x[0]),onclick:()=>{UI.vid=UI.vid===x[0]?null:x[0];render();}})),
-            UI.vid===x[0]?vidBox(x[0]):null)));
+              el('button',{class:'ghost small',text:'Vídeo','aria-expanded':String(UI.vid===x[0]),onclick:()=>{UI.vid=UI.vid===x[0]?null:x[0];render();}}),
+              el('button',{class:'ghost small tipbtn'+(tipsFor(x[0],x[2]).cx?' cx':''),text:'Dicas','aria-expanded':String(UI.tip===key),onclick:()=>{UI.tip=UI.tip===key?null:key;render();}})),
+            UI.vid===x[0]?vidBox(x[0]):null,UI.tip===key?tipBox(x[0],x[2]):null)));
       });
       card.append(exl);
       if(complete)card.append(el('div',{class:'row'},el('button',{class:'ghost small',text:'Recolher resumo',onclick:()=>{UI.exp=null;render();}})));
@@ -2008,6 +2018,8 @@ function viewAjustes(){
         for(const k of Object.keys(x.days)){if(S.days[k])await persistDay(k,true);}
         applyTheme();toast(n+' dias restaurados');render();
       }catch(e){toast('Backup inválido');}}})));
+  out.push(el('div',{class:'card'},el('h2',{text:'Dicas do treinador'}),el('p',{class:'note',text:'Balões com dicas de execução que aparecem nos exercícios técnicos, quando você começa o descanso.'}),
+    seg([['on','Ligadas'],['off','Desligadas']],S.settings.tipsPop===false?'off':'on',async v=>{S.settings.tipsPop=v==='on';await persistSettings();render();},'Dicas do treinador')));
   if(window.PULSE_CLOUD){const em=el('p',{class:'note',text:'Conectado.'});window.pulseUserEmail().then(m=>{if(m)em.textContent='Conectado como '+m+'.';});
     out.push(el('div',{class:'card'},el('h2',{text:'Conta'}),em,el('p',{class:'note',text:SYNC.pending?SYNC.pending+' alteração(ões) aguardando internet para sincronizar.':'Tudo sincronizado.'}),
       el('button',{class:'ghost',text:'Sair da conta',onclick:()=>{if(SYNC.pending&&!confirm('Há alterações que ainda não subiram. Sair mesmo assim?'))return;window.pulseSignOut();}})));}
@@ -2281,7 +2293,7 @@ function liveDraw(){
   ov.replaceChildren(bg,el('div',{class:'lvwrap'},
     el('div',{class:'row between',style:'flex-wrap:nowrap'},el('button',{class:'allbtn',onclick:liveClose,html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Sair</span>'}),el('span',{class:'lvcount',text:(L.i+1)+' de '+plan.length})),
     el('div',{class:'lvdots'},...plan.map((_,k)=>el('i',{class:(k===L.i?'cur ':'')+(done.includes(k)?'ok':'')}))),
-    el('div',{class:'lvmain'},el('p',{class:'lvcheer',text:liveCheer(g,L.i,plan,day)}),el('span',{class:'lvl',text:'Treino '+g}),el('h2',{class:'lvname',text:x[0]}),el('p',{class:'lvrx',text:rxShow(x[1])+(x[2]?' · '+x[2]:'')}),setsBox(key,x[1]),
+    el('div',{class:'lvmain'},el('p',{class:'lvcheer',text:liveCheer(g,L.i,plan,day)}),el('span',{class:'lvl',text:'Treino '+g}),el('h2',{class:'lvname',text:x[0]}),el('p',{class:'lvrx',text:rxShow(x[1])+(x[2]?' · '+x[2]:'')}),(()=>{const T=tipsFor(x[0],x[2]);const f=T.items.find(i=>i.exec);return f?el('details',{class:'lvtip'},el('summary',{text:'Dica de execução'}),el('p',{text:(T.tech[0]?T.tech[0]+' ':'')+f.exec}),f.erro?el('p',{class:'note',text:'Evite: '+f.erro}):null):null;})(),setsBox(key,x[1]),
       el('div',{class:'lvload'},inp,el('span',{class:'note',text:ll!=null?'última: '+fmt(ll,1)+' kg':'sem carga anterior'}),sg?el('button',{class:'sugchip',onclick:async()=>{inp.value=sg.v;await saveLoad();},text:'usar '+fmt(sg.v,1)+' kg'}):null),
       sg?el('p',{class:'note',text:sg.why}):null,
       (()=>{const p=rxParse(x[1]);const ns=sg?sg.sets:(deloadOn()||lightToday()||mesoInfo().deload?Math.ceil(p.sets/2):p.sets);const cur=(day.gym===g&&day.reps&&day.reps[key])||[];
@@ -2618,7 +2630,7 @@ async function coachAsk(t,q,repaint){
   say(t,'u',q);say(t,'a','Pensando...');repaint();
   try{const sample=await withTimeout(window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null),10000);if(!sample)throw new Error('O treinador roda no Pulse dentro do Claude. Toque em Início e depois em Levar meus dados para o Claude.');
     const hist=t.msgs.slice(0,-1).filter(m=>!m.kind).slice(-16).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));
-    const fixed=[{role:'user',content:COACHCTX()+'\n\nAssunto desta conversa: '+t.title}];
+    const fixed=[{role:'user',content:COACHCTX()+loadHist()+tipCtx(q+' '+t.title)+'\n\nAssunto desta conversa: '+t.title}];
     hist.forEach(h=>{if(fixed[fixed.length-1].role===h.role)fixed[fixed.length-1].content+='\n'+h.content;else fixed.push(h);});
     if(fixed[fixed.length-1].role!=='user')fixed.push({role:'user',content:q});
     const last=t.msgs[t.msgs.length-1];
@@ -2657,6 +2669,105 @@ function syncPanel(dir,onDone){
   }
   return box;
 }
+/* ===== Dicas por exercício: execução, erros, respiração, ajuste e segurança ===== */
+// [padrão no nome sem acento, complexo (1/0), execução, erros comuns, respiração e ritmo, ajuste e pegada, segurança e troca]
+const TIPS=[
+ ['crucifixo inclinado',1,'Cotovelos levemente dobrados e fixos do começo ao fim, como se abraçasse uma árvore. Desça até sentir o peito alongar e suba aproximando os halteres sem bater um no outro.','Esticar e dobrar o cotovelo a cada repetição, que vira supino e tira o trabalho do peito. Descer fundo demais com carga alta.','Inspire na descida em 2 a 3 segundos, solte o ar na subida.','Banco a 30 graus. Escápulas presas para trás e para baixo, pés firmes no chão.','Se a frente do ombro doer, encurte a descida e reduza a carga. Troca possível: crucifixo na polia baixa.'],
+ ['supino inclinado',1,'Halteres descem na linha do peito alto, com cotovelos cerca de 45 graus do tronco. Suba empurrando para cima e um pouco para dentro.','Abrir os cotovelos a 90 graus, que sobrecarrega o ombro. Tirar o quadril do banco para ganhar força.','Inspire na descida controlada, solte o ar ao passar do ponto mais difícil da subida.','Banco entre 30 e 45 graus. Pegada neutra ou pronada, punho alinhado com o antebraço.','Dor na frente do ombro pede descida menor e cotovelos mais fechados. Troca possível: supino inclinado na máquina.'],
+ ['supino reto',1,'Escápulas presas no banco, leve arco natural na lombar. Halteres descem ao lado do peito, na altura dos mamilos, e sobem até quase encostar.','Soltar as escápulas no topo e deixar o ombro ir para frente. Descer rápido e quicar no peito.','Inspire antes de descer e segure o ar na descida, solte na metade da subida.','Pés plantados, glúteo no banco. Para subir os halteres, apoie nas coxas e deite junto com eles.','Para sair com segurança, leve os halteres ao peito e sente usando as coxas. Troca possível: supino reto na máquina.'],
+ ['cross over|crossover',0,'Dê um passo à frente, tronco levemente inclinado, cotovelos semiflexionados. Traga as mãos para baixo e para dentro até se cruzarem na frente do quadril.','Usar o peso do corpo para puxar os cabos. Dobrar os cotovelos na volta e transformar em tríceps.','Solte o ar fechando os braços, segure 1 segundo e inspire voltando devagar.','Polias no alto. Pegue as alças com a palma para baixo e mantenha o peito aberto.','Com dor no ombro, limite a abertura dos braços na volta.'],
+ ['flexao',1,'Mãos um pouco mais abertas que os ombros, corpo em linha reta da cabeça ao calcanhar. Desça até o peito quase tocar o chão.','Deixar o quadril cair ou subir. Abrir os cotovelos a 90 graus.','Inspire na descida, solte o ar empurrando o chão.','Contraia abdômen e glúteos o tempo todo, como numa prancha. Dedos abertos para dividir a carga no punho.','Se a lombar cair antes do fim da série, apoie os joelhos e mantenha a técnica. Punho dolorido melhora com as mãos sobre halteres.'],
+ ['pullover',1,'Deitado no banco, halter seguro com as duas mãos acima do peito. Leve o peso para trás da cabeça com os cotovelos levemente dobrados e volte puxando com peito e costas.','Dobrar muito os cotovelos e virar tríceps. Descer além do que o ombro aceita.','Inspire fundo ao levar o peso para trás, solte o ar na volta.','Segure o halter pelo disco de cima, com as palmas em forma de losango. Quadril um pouco abaixo do banco se ficar atravessado.','Pare antes do ponto em que o ombro pinça ou estala com dor. Com carga máxima, peça para alguém entregar o halter.'],
+ ['mergulho',1,'Tronco levemente inclinado à frente, desça dobrando os cotovelos até cerca de 90 graus e suba estendendo os braços sem travar.','Descer fundo demais, que força a frente do ombro. Deixar os ombros subirem em direção às orelhas.','Inspire na descida, solte o ar ao subir.','No banco ou nas paralelas, mãos na largura do ombro. Pernas dobradas deixam mais leve, esticadas deixam mais pesado.','Se sentir pinçar no ombro, encurte a descida. Troca possível: tríceps no banco com pés no chão ou tríceps na máquina.'],
+ ['crucifixo na maquina|peck deck|voador',0,'Ajuste o banco para as alças ficarem na altura do peito. Feche os braços com cotovelos levemente dobrados e segure a contração 1 segundo.','Deixar o peso bater na volta. Projetar a cabeça para frente.','Solte o ar fechando, inspire abrindo devagar.','Costas coladas no encosto, escápulas para trás.','Com dor no ombro, ajuste a máquina para abrir menos na volta.'],
+ ['triceps corda',0,'Cotovelos colados ao corpo e parados. Empurre a corda para baixo e abra as mãos no final, levando-as para fora das coxas.','Mexer os cotovelos para frente e para trás e usar o ombro. Inclinar o tronco sobre a corda.','Solte o ar empurrando, inspire voltando até o antebraço passar da horizontal.','Polia alta, tronco quase reto, joelhos levemente dobrados.','Cotovelo dolorido pede carga menor e mais repetições.'],
+ ['triceps pulley',0,'Cotovelos fixos ao lado do corpo, estenda os braços até o fim e volte até a barra chegar na altura do peito.','Subir a barra até o rosto e soltar os cotovelos. Usar o peso do corpo.','Solte o ar na extensão, inspire na volta controlada.','Pegada pronada na largura dos ombros, punhos firmes e alinhados.','Barra reta incomodando o punho, use a barra V ou a corda.'],
+ ['triceps frances',1,'De costas para a polia, braços ao lado da cabeça e cotovelos apontando para frente. Estenda os antebraços acima da cabeça e volte até sentir o tríceps alongar.','Abrir os cotovelos para os lados. Arquear a lombar para empurrar.','Inspire no alongamento, solte o ar estendendo.','Dê um passo à frente para o cabo ficar tenso no início. Contraia o abdômen.','Esse exercício alonga muito o cotovelo e o ombro. Com dor, reduza a amplitude ou troque por tríceps corda.'],
+ ['cadeira extensora|extensora',0,'Estenda os joelhos até o fim, segure 1 segundo e desça em 2 a 3 segundos.','Soltar o peso e deixar bater. Tirar o quadril do banco.','Solte o ar estendendo, inspire descendo.','Joelho alinhado com o eixo da máquina, rolo na parte baixa da canela. Segure as alças laterais.','Desconforto na frente do joelho melhora com amplitude parcial no começo do movimento.'],
+ ['leg press',1,'Pés na plataforma na largura do quadril. Desça até os joelhos chegarem perto de 90 graus sem tirar a lombar do encosto e empurre com o pé inteiro.','Descer tanto que o quadril sai do banco e a lombar enrola. Travar os joelhos no topo.','Inspire descendo, solte o ar na metade da subida.','Joelhos acompanham a direção dos pés. Destrave e trave a máquina sempre com as duas mãos nas alças.','A lombar descolando é o sinal para parar a descida ali. Nunca estenda o joelho até travar com carga alta.'],
+ ['agachamento hack|hack',1,'Costas inteiras no encosto, pés um pouco à frente do quadril. Desça controlando até as coxas passarem da paralela, se a mobilidade permitir, e suba empurrando o chão.','Joelhos caindo para dentro na subida. Subir na ponta dos pés.','Inspire e trave o abdômen antes de descer, solte o ar ao passar do ponto difícil.','Pés mais altos na plataforma pegam mais glúteo, mais baixos pegam mais quadríceps.','Com carga máxima, use as travas de segurança. Dor aguda no joelho é sinal para parar e reduzir a carga.'],
+ ['agachamento sumo',1,'Pés bem afastados e pontas viradas para fora. Desça com o tronco ereto, joelhos abrindo na direção das pontas dos pés.','Joelhos fechando para dentro. Inclinar o tronco para frente e virar bom-dia.','Inspire fundo e trave o abdômen antes de descer, solte o ar ao subir.','Halter ou kettlebell pendurado entre as pernas, braços relaxados. Peso nos calcanhares e no meio do pé.','Com carga máxima, mantenha 1 ou 2 repetições de reserva na técnica. Adutor puxando forte pede amplitude menor.'],
+ ['passada|afundo',1,'Passo largo, desça até o joelho de trás quase tocar o chão e empurre com o calcanhar da perna da frente.','Joelho da frente caindo para dentro. Passo curto, que joga tudo no joelho.','Inspire descendo, solte o ar empurrando.','Tronco ereto, olhar à frente. No step, o pé de apoio inteiro em cima da plataforma.','Desequilíbrio é comum no começo. Use apoio de uma mão na parede se precisar.'],
+ ['cadeira adutora|adutora',0,'Feche as pernas contra a resistência, segure 1 segundo e abra devagar.','Soltar o peso de uma vez na abertura. Começar com amplitude maior do que a flexibilidade permite.','Solte o ar fechando, inspire abrindo.','Ajuste a abertura inicial até sentir alongar sem dor. Coluna apoiada no encosto.','Fisgada na virilha é sinal para reduzir carga e amplitude.'],
+ ['cadeira abdutora|abdutora',0,'Abra as pernas contra a resistência e volte devagar. Inclinar o tronco um pouco à frente pega mais glúteo.','Voltar rápido deixando o peso bater.','Solte o ar abrindo, inspire voltando.','Quadril encaixado no fundo do banco.','No rest-pause, as pausas curtas deixam terminar mais repetições sem perder a forma.'],
+ ['puxada frente|puxada aberta',0,'Peito alto, puxe a barra até a parte de cima do peito levando os cotovelos para baixo e para trás.','Jogar o tronco muito para trás e virar remada. Puxar com os braços e esquecer as costas.','Solte o ar puxando, inspire subindo a barra devagar.','Pegada pronada um pouco mais aberta que os ombros. Coxas presas no apoio.','Nunca puxe a barra atrás da nuca.'],
+ ['prancha',0,'Antebraços no chão sob os ombros, corpo em linha reta. Contraia glúteos e abdômen como se fosse levar um soco.','Quadril caído ou empinado. Prender a respiração o minuto inteiro.','Respire curto e contínuo, sem soltar a contração.','Pés na largura do quadril. Olhar para o chão, pescoço neutro.','Se a lombar começar a doer, pare e recomece com menos tempo. Qualidade vale mais que bater o minuto.'],
+ ['puxada supinada',0,'Palmas viradas para você, mãos na largura dos ombros. Puxe a barra até o peito, cotovelos para baixo e junto ao corpo.','Puxar só com bíceps e encolher os ombros. Balançar o tronco.','Solte o ar puxando, inspire na volta.','Peito para fora, leve inclinação do tronco para trás.','Incômodo no punho melhora com pegada um pouco mais aberta.'],
+ ['abdominal curto|abdominal no solo|crunch',0,'Joelhos dobrados, enrole o tronco tirando só as escápulas do chão e desça devagar.','Puxar a cabeça com as mãos. Subir o tronco todo com impulso.','Solte o ar subindo, inspire descendo.','Mãos cruzadas no peito ou de leve atrás das orelhas, queixo afastado do peito.','Dor no pescoço indica que as mãos estão puxando a cabeça.'],
+ ['pulldown',0,'Braços quase estendidos, puxe a barra em arco até a frente das coxas, usando as costas.','Dobrar os cotovelos e virar tríceps. Mexer o tronco para ajudar.','Solte o ar descendo a barra, inspire voltando.','Polia alta, um passo para trás, tronco levemente inclinado e abdômen firme.','Com dor no ombro, limite a volta da barra à altura da cabeça.'],
+ ['remada unilateral',1,'Uma mão e um joelho no banco, costas retas. Puxe o halter em direção ao quadril, cotovelo junto ao corpo.','Girar o tronco para subir o peso. Puxar para o peito e virar remada alta.','Solte o ar puxando, inspire descendo.','Coluna neutra do pescoço ao quadril. Deixe a escápula alongar embaixo antes de puxar.','Com carga máxima, mantenha a coluna parada. Se o tronco girar, a carga passou do ponto.'],
+ ['remada sentado|remada baixa|triangulo',0,'Peito alto, puxe o triângulo até a barriga levando os cotovelos para trás e junte as escápulas.','Balançar o tronco para frente e para trás. Encolher os ombros.','Solte o ar puxando, inspire na volta.','Joelhos levemente dobrados, coluna neutra. Na volta, deixe os braços esticarem sem enrolar a lombar.','Lombar dolorida pede tronco parado e carga menor.'],
+ ['biceps alternado|rosca alternada',0,'Cotovelos colados ao corpo, suba um halter girando a palma para cima e desça devagar antes de subir o outro.','Balançar o corpo. Levar o cotovelo para frente no topo.','Solte o ar subindo, inspire descendo.','Em pé ou sentado, ombros para trás.','Com carga máxima, o tronco precisa ficar parado. Se balançar, reduza o peso.'],
+ ['biceps barra|rosca na polia|polia baixa',0,'Cotovelos fixos ao lado do corpo, suba a barra até a frente do peito e desça até os braços quase esticarem.','Inclinar o tronco para trás para subir. Soltar a barra rápido na descida.','Solte o ar subindo, inspire na descida de 2 a 3 segundos.','Polia baixa, um passo à frente para o cabo ficar tenso. Pegada supinada na largura dos ombros.','Punho incomodando, use a barra W.'],
+ ['desenvolvimento arnold|arnold',1,'Comece com os halteres à frente do rosto e palmas para você. Ao subir, gire as palmas para frente e termine com os braços quase estendidos.','Arquear a lombar para empurrar. Girar rápido e perder o controle.','Solte o ar subindo e girando, inspire descendo.','Sentado com encosto quase vertical, pés firmes.','No tri-set, a fadiga chega rápido. Escolha cargas que permitam completar os três exercícios.'],
+ ['desenvolvimento',1,'Halteres na altura das orelhas, cotovelos um pouco à frente do tronco. Empurre para cima até quase encostar os halteres.','Descer além da altura das orelhas com carga alta. Arquear a lombar.','Inspire embaixo, solte o ar empurrando.','Banco quase vertical, costas coladas no encosto.','Dor na frente do ombro pede descida menor e pegada neutra.'],
+ ['elevacao frontal',0,'Segure a anilha pelas laterais e suba com braços quase estendidos até a altura dos olhos. Desça devagar.','Balançar o corpo para levantar. Subir acima da cabeça.','Solte o ar subindo, inspire descendo.','Pés na largura do quadril, joelhos destravados, abdômen firme.','No fim do tri-set, os ombros já estão cansados. Anilha mais leve mantém a forma.'],
+ ['elevacao lateral',0,'Cotovelos levemente dobrados, suba os braços pelos lados até a altura dos ombros, liderando com os cotovelos.','Encolher os ombros e usar o trapézio. Girar o polegar para baixo.','Solte o ar subindo, inspire descendo devagar.','Tronco um pouco inclinado à frente, halteres ao lado das coxas.','Carga leve com técnica rende mais aqui. Com dor no ombro, suba só até a altura do peito.'],
+ ['remada alta',1,'Pegada na largura dos ombros, puxe a barra até a altura do peito com os cotovelos subindo para os lados.','Pegada muito fechada e subir a barra até o queixo, que comprime o ombro.','Solte o ar puxando, inspire descendo.','Barra rente ao corpo durante todo o movimento.','Sentiu pinçar no ombro, pare antes desse ponto ou troque por elevação lateral. Com carga máxima, a técnica vem primeiro.'],
+ ['crucifixo invertido',1,'Tronco inclinado à frente ou deitado de bruços no banco inclinado. Abra os braços para os lados com cotovelos levemente dobrados e junte as escápulas.','Usar impulso do tronco. Encolher os ombros.','Solte o ar abrindo, inspire voltando.','Pescoço neutro, olhar para o chão. Na máquina, peito apoiado e alças na altura dos ombros.','Carga máxima aqui costuma virar balanço. Prefira mais repetições limpas.'],
+ ['encolhimento',0,'Braços esticados ao lado do corpo, suba os ombros em direção às orelhas, segure 1 segundo e desça.','Girar os ombros em círculo. Dobrar os cotovelos para ajudar.','Solte o ar subindo, inspire descendo.','Em pé, coluna neutra, halteres pendurados.','Dor no pescoço pede carga menor e amplitude completa.'],
+ ['panturrilha sentado',0,'Desça o calcanhar até alongar bem, pause 1 segundo e suba até a ponta dos pés.','Fazer só meio movimento rápido.','Respire contínuo, solte o ar subindo.','Apoio na coxa logo acima do joelho, ponta do pé na beirada da plataforma.','Faça a descida lenta para proteger o tendão de Aquiles.'],
+ ['panturrilha em pe|panturrilha',0,'Pernas estendidas, desça o calcanhar até alongar e suba o mais alto possível, segurando no topo.','Dobrar os joelhos para ajudar. Quicar embaixo.','Solte o ar subindo, inspire descendo.','Ponta do pé na borda do step ou plataforma, corpo reto.','Use apoio das mãos para o equilíbrio e foco no músculo.'],
+ ['flexora sentada',0,'Dobre os joelhos puxando o rolo para baixo, segure 1 segundo e volte devagar.','Tirar o quadril do banco. Voltar rápido.','Solte o ar dobrando, inspire voltando.','Joelho no eixo da máquina, apoio da coxa firme, rolo logo acima do calcanhar.','Cãibra na posterior é comum. Alongue de leve e reduza a carga.'],
+ ['flexora deitada',0,'Quadril colado no banco, dobre os joelhos trazendo o rolo em direção ao glúteo e desça controlando.','Levantar o quadril para ajudar. Soltar o peso na descida.','Solte o ar dobrando, inspire voltando.','Joelhos logo depois da borda do banco, rolo acima do calcanhar.','Com carga máxima, o quadril sobe primeiro quando a carga passou do ponto.'],
+ ['terra sumo|terra',1,'Pés bem afastados, pontas para fora, mãos na barra por dentro das pernas. Peito alto, empurre o chão e estenda quadril e joelhos juntos.','Arredondar a lombar. Começar puxando com as costas em vez de empurrar com as pernas.','Inspire fundo e trave o abdômen antes de cada repetição, solte o ar no topo.','Barra encostada nas canelas. Ombros um pouco à frente da barra e braços esticados como ganchos.','Lombar arredondando é sinal para parar a série. Com carga máxima, mantenha 1 ou 2 repetições de reserva.'],
+ ['flexora em pe',0,'Uma perna de cada vez, dobre o joelho trazendo o calcanhar ao glúteo e volte devagar.','Inclinar o tronco ou mexer o quadril.','Solte o ar dobrando, inspire voltando.','Apoie as mãos e mantenha o quadril parado.','Comece pela perna mais fraca e iguale as repetições na outra.']
+];
+const TECH=[
+ [/bi-set/i,'Bi-set: faça o primeiro exercício e vá direto para o segundo, sem descanso. O descanso de 50 segundos vem só depois do par.'],
+ [/tri-set/i,'Tri-set: três exercícios em sequência, sem pausa entre eles. Deixe tudo montado antes de começar para não perder tempo na troca.'],
+ [/rest-pause/i,'Rest-pause: chegue perto da falha, descanse 10 a 15 segundos e faça mais algumas repetições. Repita 1 ou 2 vezes.'],
+ [/falha/i,'Falha: vá até não conseguir mais uma repetição com boa forma. Pare quando a técnica começar a quebrar.'],
+ [/carga m[aá]xima/i,'Carga máxima: a maior carga que você faz com a técnica intacta nas repetições pedidas.']
+];
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function tipsPart(name){const n=nrm(name);for(const t of TIPS){if(t[0].split('|').some(k=>n.indexOf(k)>=0))return {name,cx:!!t[1],exec:t[2],erro:t[3],resp:t[4],ajuste:t[5],seg:t[6]};}return null;}
+function tipsFor(full,mode){
+  const parts=String(full).replace(/\((bi|tri)-set\)/i,'').split('+').map(s=>s.trim()).filter(Boolean);
+  const items=parts.map(p=>tipsPart(p)||{name:p}).filter(Boolean);
+  const tech=TECH.filter(t=>t[0].test(full+' '+(mode||''))).map(t=>t[1]);
+  return {items,tech,cx:parts.length>1||items.some(i=>i.cx)||/rest-pause|falha/i.test(mode||'')};
+}
+
+function tipLabel(it){return [['Como fazer',it.exec],['Erros comuns',it.erro],['Respiração e ritmo',it.resp],['Ajuste e pegada',it.ajuste],['Cuidado',it.seg]].filter(r=>r[1]);}
+function tipBox(name,mode){
+  const T=tipsFor(name,mode),box=el('div',{class:'tipbox'});
+  T.tech.forEach(t=>box.append(el('p',{class:'tiptech',text:t})));
+  T.items.forEach(it=>{const sec=el('div',{class:'tipsec'});if(T.items.length>1)sec.append(el('b',{class:'tipnm',text:it.name}));
+    const rows=tipLabel(it);if(!rows.length)sec.append(el('p',{class:'note',text:'Ainda não tenho dicas escritas para este exercício. Pergunte ao treinador.'}));
+    rows.forEach(r=>sec.append(el('p',{class:'tiprow'},el('em',{text:r[0]}),el('span',{text:r[1]}))));box.append(sec);});
+  box.append(el('button',{class:'ghost small',text:'Perguntar ao treinador sobre este exercício',onclick:()=>{const short=T.items.map(i=>i.name).join(' + ');const t=newThread('Dúvida: '+short.slice(0,40));UI.thread=t.id;coachOpen();setTimeout(()=>{const ta=document.querySelector('#coachsheet textarea');if(ta){ta.value='Tenho uma dúvida sobre '+short+': ';ta.focus();}},250);}}));
+  return box;
+}
+let TIPT;
+function coachPop(title,text){
+  if(S.settings.tipsPop===false)return;
+  let b=$('coachpop');if(b)b.remove();
+  b=el('button',{id:'coachpop',class:'coachpop','aria-live':'polite',onclick:()=>{b.remove();}},el('b',{text:title}),el('span',{text:text}),el('i',{text:'Toque para fechar'}));
+  document.body.append(b);requestAnimationFrame(()=>b.classList.add('in'));
+  clearTimeout(TIPT);TIPT=setTimeout(()=>{b.classList.remove('in');setTimeout(()=>b.remove(),300);},11000);
+}
+function tipOnSet(key,n){
+  const g=key[0],i=+key.slice(1),x=(GYMPLAN[g]||[])[i];if(!x)return;
+  const T=tipsFor(x[0],x[2]);if(!T.cx)return;
+  const its=T.items.filter(t=>t.exec);if(!its.length&&!T.tech.length)return;
+  const it=its[(n-1)%Math.max(1,its.length)]||{};
+  const nm=its.length>1?it.name+': ':'';
+  const pick=[['Para a próxima série',it.erro?'Evite: '+it.erro:''],['Respiração',it.resp],['Ajuste',it.ajuste],['Cuidado',it.seg]];
+  let tip=pick[(n-1)%pick.length];if(!tip[1])tip=['Execução',it.exec];
+  if(n===1&&T.tech.length&&T.items.length>1)coachPop('Série 1 feita',T.tech[0]+' '+nm+tip[1]);
+  else coachPop(tip[0],nm+tip[1]);
+}
+function tipOnOpen(g){
+  const t=todayStr(),k='tipday-'+g;if(UI[k]===t)return;UI[k]=t;
+  const L=(GYMPLAN[g]||[]).map(x=>tipsFor(x[0],x[2])).filter(T=>T.cx&&T.items.some(i=>i.exec));
+  if(!L.length)return;const f=L[0].items.find(i=>i.exec);
+  setTimeout(()=>coachPop('Hoje tem '+L.length+' exercício'+(L.length>1?'s':'')+' técnico'+(L.length>1?'s':''),'Comece pelo '+f.name.toLowerCase()+': '+f.exec.split('. ')[0].replace(/\.$/,'')+'. O ponto laranja em Dicas marca os exercícios que pedem mais atenção.'),900);
+}
+function tipCtx(txt){const n=nrm(txt);const L=TIPS.filter(t=>t[0].split('|').some(k=>n.indexOf(k)>=0)).slice(0,4);
+  return L.length?'\nFichas técnicas do app sobre os exercícios citados (use como base e complemente):\n'+L.map(t=>'- '+t[0].split('|')[0]+': execução: '+t[2]+' Erros: '+t[3]+' Respiração: '+t[4]+' Ajuste: '+t[5]+' Cuidado: '+t[6]).join('\n'):'';}
+function loadHist(){const out=[];GYM.forEach(g=>(GYMPLAN[g]||[]).forEach((x,i)=>{const k=g+i,h=[];for(const d of sortedDays()){if(d.loads&&d.loads[k]!=null&&d.gym===g)h.push(d.date.slice(5)+': '+d.loads[k]+' kg'+(d.reps&&d.reps[k]?' ('+d.reps[k].join('/')+' reps)':''));if(h.length>=3)break;}if(h.length)out.push(g+' '+x[0].slice(0,50)+': '+h.join(', '));}));
+  return out.length?'\nÚltimas cargas registradas (mais recente primeiro):\n'+out.join('\n'):'';}
 function coachCard(){
   const wrap=el('div',{class:'card coach'});
   const p0=()=>{
@@ -2674,9 +2785,9 @@ function coachCard(){
           say(t,'a',on?'Feito. Hoje é metade das séries, mesma carga, parando com 3 a 4 repetições sobrando. Comece pelos compostos; os isoladores do fim ficam opcionais. Manter a intensidade com menos volume preserva força e músculo, então você não perde nada da construção.':'Pronto, o treino de hoje voltou ao volume normal.');saveThreads();paint();render();}],
         ['Quero falar sobre outra coisa',()=>{UI.thread='new';paint();}]
       ];
-      if(window.PULSE_CLOUD){opts.splice(0,opts.length,opts[3],['Levar meus dados para o Claude',()=>{UI.thread='sync-out';paint();}],['Trazer o que fiz no Claude',()=>{UI.thread='sync-in';paint();}]);}
-      else opts.push(['Trazer dados do app',()=>{UI.thread='sync-in';paint();}],['Levar de volta para o app',()=>{UI.thread='sync-out';paint();}]);
-      wrap.append(el('h2',{class:'chi',text:'Olá, Wender'}),el('p',{class:'note',text:window.PULSE_CLOUD?'A inteligência do Pulse roda dentro do Claude, pela sua assinatura. Leve seus dados, converse ou gere o treino por lá e depois traga o resultado de volta.':'O que vamos fazer agora?'}),
+      if(window.PULSE_CLOUD&&!window.PULSE_AI){opts.splice(0,opts.length,opts[3],['Levar meus dados para o Claude',()=>{UI.thread='sync-out';paint();}],['Trazer o que fiz no Claude',()=>{UI.thread='sync-in';paint();}]);}
+      else if(!window.PULSE_CLOUD)opts.push(['Trazer dados do app',()=>{UI.thread='sync-in';paint();}],['Levar de volta para o app',()=>{UI.thread='sync-out';paint();}]);
+      wrap.append(el('h2',{class:'chi',text:'Olá, Wender'}),el('p',{class:'note',text:window.PULSE_CLOUD&&!window.PULSE_AI?'A inteligência do Pulse roda dentro do Claude, pela sua assinatura. Leve seus dados, converse ou gere o treino por lá e depois traga o resultado de volta.':'O que vamos fazer agora?'}),
         el('div',{class:'copts'},...opts.map(o=>el('button',{class:'copt',text:o[0],onclick:o[1]}))));
       if(thr().length)wrap.append(el('p',{class:'note',style:'margin-top:6px',text:'Quero voltar a falar sobre'}),
         el('div',{class:'cthreads'},...thr().slice(0,8).map(x=>el('button',{class:'cthr',onclick:()=>{UI.thread=x.id;paint();}},el('span',{text:x.title}),el('em',{text:x.upd.split('-').reverse().slice(0,2).join('/')})))));

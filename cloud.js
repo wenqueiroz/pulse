@@ -95,7 +95,30 @@
     async delete(id){if(typeof id==='string'&&id.indexOf('/')>0){await sb.storage.from('media').remove([id]);}}
   };
   const user={async id(){return UID;}};
-  window.claude={use:async name=>name==='db'?db:name==='user'?user:name==='assets'?assets:null};
+
+  /* Inteligência: mesmo formato do sample do Claude, servido por /api/ai (AI Gateway do Netlify) */
+  const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob);});
+  async function ask(input,opts,asJson){
+    opts=opts||{};
+    if(!navigator.onLine)throw new Error('Sem conexão. O treinador precisa de internet para responder.');
+    let messages=typeof input==='string'?[{role:'user',content:input}]:(Array.isArray(input)?input.map(m=>({role:m.role,content:typeof m.content==='string'?m.content:JSON.stringify(m.content)})):[{role:'user',content:String(input)}]);
+    const images=[];for(const im of (opts.images||[]).slice(0,4)){try{images.push({type:im.type||'image/jpeg',data:await b64(im)});}catch(e){}}
+    const {data}=await sb.auth.getSession();const tk=data&&data.session&&data.session.access_token;
+    const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+(tk||'')},body:JSON.stringify({messages,images,tier:opts.modelTier==='complex'?'complex':'default',json:!!asJson})});
+    if(!r.ok){let m='O treinador não respondeu agora. Tente de novo em instantes.';try{const j=await r.json();if(j&&j.error)m=j.error;}catch(e){}throw new Error(m);}
+    const rd=r.body.getReader(),dec=new TextDecoder();let text='';
+    for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});
+      const i=text.indexOf('\n[[erro]]');if(i<0&&opts.onText)try{opts.onText({text})}catch(e){}}
+    const ei=text.indexOf('\n[[erro]]');if(ei>=0){if(ei<5)throw new Error('O treinador não respondeu agora. Tente de novo em instantes.');text=text.slice(0,ei);}
+    return text;
+  }
+  const sample=async(input,opts)=>({text:await ask(input,opts,false)});
+  sample.json=async(input,opts)=>{const t=await ask(input,opts,true);
+    const s=t.replace(/```(?:json)?/g,'');const a=s.indexOf('{'),b=s.lastIndexOf('}'),c=s.indexOf('['),d=s.lastIndexOf(']');
+    const cand=(a>=0&&(c<0||a<c))?s.slice(a,b+1):s.slice(c,d+1);
+    try{return JSON.parse(cand);}catch(e){throw new Error('A resposta veio incompleta. Tente de novo.');}};
+  window.PULSE_AI=true;
+  window.claude={use:async name=>name==='db'?db:name==='user'?user:name==='assets'?assets:name==='sample'?sample:null};
 
   /* Tela de entrada */
   function gateUI(resolve){

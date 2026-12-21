@@ -1,5 +1,5 @@
 /* Pulse service worker: app funciona sem internet e se atualiza sozinho. */
-const VERSION='pulse-v1';
+const VERSION='pulse-v2';
 const SHELL=['/','/index.html','/cloud.js','/vendor/supabase.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>{}));});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting();});
